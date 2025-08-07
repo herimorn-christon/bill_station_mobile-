@@ -272,6 +272,47 @@ class _OrdersScreenState extends State<OrdersScreen> {
               backgroundColor: Colors.green,
             ),
           );
+
+          // Update order status after successful pump transaction
+          try {
+            final statusResponse = await http.put(
+              Uri.parse('${dotenv.env['PRODUCTION_URL_API']}orders/update_status'),
+              headers: {
+                'Authorization': 'Bearer $_token',
+                'Content-Type': 'application/json',
+              },
+              body: json.encode({
+                'OrderID': order.orderId,
+                'Status': 'processing', // or whatever status you want to set
+              }),
+            );
+
+            if (statusResponse.statusCode == 200) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('Order status updated successfully!'),
+                  backgroundColor: Colors.green,
+                ),
+              );
+            } else {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    'Failed to update order status: ${statusResponse.body}',
+                  ),
+                  backgroundColor: Colors.red,
+                ),
+              );
+            }
+          } catch (e) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text('Error updating order status: $e'),
+                backgroundColor: Colors.red,
+              ),
+            );
+          }
+
           await _fetchOrders();
         } else {
           ScaffoldMessenger.of(context).showSnackBar(

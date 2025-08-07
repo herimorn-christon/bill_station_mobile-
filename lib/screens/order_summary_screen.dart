@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'all_orders_by_status_screen.dart';
 
 class Order {
   final int orderId;
@@ -305,7 +306,15 @@ class _OrderSummaryScreenState extends State<OrderSummaryScreen> {
                     alignment: Alignment.centerRight,
                     child: TextButton(
                       onPressed: () {
-                        // TODO: Implement navigation for viewing all orders
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => AllOrdersByStatusScreen(
+                              status: status,
+                              orders: orders,
+                            ),
+                          ),
+                        );
                       },
                       child: Text(
                         'View all ${orders.length} orders',
